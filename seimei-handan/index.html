@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>姓名判断アプリ ～和の心で運命を知る～</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    <header class="header">
+        <div class="container">
+            <h1 class="app-title">
+                <span class="kanji">姓名判断</span>
+                <span class="subtitle">～和の心で運命を知る～</span>
+            </h1>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="container">
+            <!-- 入力セクション -->
+            <section class="input-section">
+                <div class="card traditional-border">
+                    <h2 class="section-title">お名前をご入力ください</h2>
+                    <form class="name-form" id="nameForm">
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">姓（せい）</label>
+                            <input type="text" id="lastName" name="lastName" class="form-input" placeholder="例: 山田">
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">名（めい）</label>
+                            <input type="text" id="firstName" name="firstName" class="form-input" placeholder="例: 太郎">
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">運命を占う</span>
+                            <span class="btn-icon">🔮</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 結果セクション -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card traditional-border">
+                    <h2 class="section-title">占い結果</h2>
+                    
+                    <!-- 名前表示 -->
+                    <div class="name-display">
+                        <h3 id="displayName" class="display-name"></h3>
+                    </div>
+
+                    <!-- 画数情報 -->
+                    <div class="stroke-info">
+                        <h4 class="info-title">画数の詳細</h4>
+                        <div class="stroke-grid">
+                            <div class="stroke-item">
+                                <span class="stroke-label">天格</span>
+                                <span class="stroke-value" id="tenKaku">-</span>
+                                <span class="stroke-desc">先祖から受け継ぐ運</span>
+                            </div>
+                            <div class="stroke-item">
+                                <span class="stroke-label">人格</span>
+                                <span class="stroke-value" id="jinKaku">-</span>
+                                <span class="stroke-desc">基本的な性格</span>
+                            </div>
+                            <div class="stroke-item">
+                                <span class="stroke-label">地格</span>
+                                <span class="stroke-value" id="chiKaku">-</span>
+                                <span class="stroke-desc">幼年期の運勢</span>
+                            </div>
+                            <div class="stroke-item">
+                                <span class="stroke-label">総格</span>
+                                <span class="stroke-value" id="souKaku">-</span>
+                                <span class="stroke-desc">人生全体の運勢</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 性格診断 -->
+                    <div class="personality-section">
+                        <h4 class="info-title">基本性格</h4>
+                        <div class="personality-card">
+                            <div class="personality-icon" id="personalityIcon">🌸</div>
+                            <h5 class="personality-type" id="personalityType">-</h5>
+                            <p class="personality-desc" id="personalityDesc">-</p>
+                        </div>
+                    </div>
+
+                    <!-- ポジティブな助言 -->
+                    <div class="advice-section">
+                        <h4 class="info-title">今日のメッセージ</h4>
+                        <div class="advice-card">
+                            <div class="advice-icon">✨</div>
+                            <p class="advice-text" id="adviceText">-</p>
+                        </div>
+                    </div>
+
+                    <!-- 再占いボタン -->
+                    <div class="reset-section">
+                        <button type="button" class="reset-btn" id="resetBtn">
+                            <span class="btn-text">もう一度占う</span>
+                            <span class="btn-icon">🔄</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                ※ この姓名判断は娯楽目的のものです。人生の参考程度にお楽しみください。
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/kanji-strokes.js"></script>
+    <script src="js/seimei-logic.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
